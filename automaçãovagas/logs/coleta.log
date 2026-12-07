@@ -1,0 +1,343 @@
+2026-12-03 23:31:24,349 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-03 23:31:39,555 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 30s
+2026-12-03 23:32:11,160 ERROR vagas.coletores.base: indeed bloqueou a coleta: HTTP 403 em br.indeed.com (acesso automatizado bloqueado)
+2026-12-03 23:33:52,015 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-03 23:33:55,295 INFO vagas.coleta: [gupy] encontradas=116 aceitas=84 novas=84
+2026-12-03 23:33:55,295 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-03 23:34:00,414 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=74 novas=74
+2026-12-03 23:34:00,415 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-03 23:34:05,354 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=11
+2026-12-03 23:34:05,355 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-03 23:34:10,161 INFO vagas.coleta: [catho] encontradas=76 aceitas=49 novas=49
+2026-12-03 23:34:10,162 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-03 23:34:15,092 INFO vagas.coleta: [infojobs] encontradas=38 aceitas=33 novas=33
+2026-12-03 23:34:15,093 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-03 23:34:16,657 INFO vagas.coleta: [remotive] encontradas=15 aceitas=2 novas=2
+2026-12-03 23:34:16,658 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-03 23:34:20,820 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-03 23:34:44,222 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=28 novas=28
+2026-12-03 23:34:50,473 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-03 23:34:55,768 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=74 novas=0
+2026-12-03 23:34:55,769 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-03 23:34:59,045 INFO vagas.coleta: [gupy] encontradas=116 aceitas=84 novas=0
+2026-12-03 23:35:07,911 INFO werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:8050
+2026-12-03 23:35:07,911 INFO werkzeug: Press CTRL+C to quit
+2026-12-03 23:35:10,221 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:10] "GET / HTTP/1.1" 200 -
+2026-12-03 23:35:10,225 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:10] "HEAD / HTTP/1.1" 200 -
+2026-12-03 23:35:10,296 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:10] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-03 23:35:10,311 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:10] "GET /api/vagas?q=&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-03 23:35:10,317 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:10] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-03 23:35:16,811 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:16] "GET /api/vagas?q=python+remoto&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-03 23:35:20,062 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:20] "POST /api/vagas/264/status HTTP/1.1" 200 -
+2026-12-03 23:35:20,095 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:20] "GET /api/vagas?q=python+remoto&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-03 23:35:20,101 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:35:20] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-03 23:36:09,026 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-03 23:36:12,305 INFO vagas.coleta: [gupy] encontradas=116 aceitas=84 novas=0
+2026-12-03 23:36:12,306 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-03 23:36:17,433 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=74 novas=0
+2026-12-03 23:36:17,434 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-03 23:36:22,335 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-03 23:36:22,336 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-03 23:36:27,064 INFO vagas.coleta: [catho] encontradas=76 aceitas=49 novas=0
+2026-12-03 23:36:27,065 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-03 23:36:31,962 INFO vagas.coleta: [infojobs] encontradas=38 aceitas=33 novas=0
+2026-12-03 23:36:31,963 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-03 23:36:33,533 INFO vagas.coleta: [remotive] encontradas=15 aceitas=2 novas=0
+2026-12-03 23:36:33,533 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-03 23:36:33,709 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-03 23:37:01,106 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=28 novas=0
+2026-12-03 23:37:22,921 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:37:22] "GET / HTTP/1.1" 200 -
+2026-12-03 23:37:22,953 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:37:22] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-03 23:37:22,956 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:37:22] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-03 23:37:22,966 INFO werkzeug: 127.0.0.1 - - [03/Dec/2026 23:37:22] "GET /api/vagas?q=&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-03 23:41:00,347 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-03 23:41:03,626 INFO vagas.coleta: [gupy] encontradas=116 aceitas=84 novas=0
+2026-12-03 23:41:03,627 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-03 23:41:08,916 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=74 novas=0
+2026-12-03 23:41:08,916 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-03 23:41:13,830 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-03 23:41:13,831 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-03 23:41:18,559 INFO vagas.coleta: [catho] encontradas=76 aceitas=49 novas=0
+2026-12-03 23:41:18,559 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-03 23:41:23,480 INFO vagas.coleta: [infojobs] encontradas=38 aceitas=33 novas=0
+2026-12-03 23:41:23,481 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-03 23:41:25,046 INFO vagas.coleta: [remotive] encontradas=15 aceitas=2 novas=0
+2026-12-03 23:41:25,046 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-03 23:41:37,453 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=28 novas=0
+2026-12-04 00:06:42,759 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:06:42] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-04 00:07:24,396 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:07:24] "GET /api/vagas?q=junior&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-04 00:29:52,933 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:29:52] "GET /api/vagas?q=tele&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-04 00:29:53,558 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:29:53] "GET /api/vagas?q=telema&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-04 00:29:54,758 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:29:54] "GET /api/vagas?q=telem&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-04 00:29:55,385 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:29:55] "GET /api/vagas?q=&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-04 00:29:59,974 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:29:59] "POST /api/coletar HTTP/1.1" 200 -
+2026-12-04 00:29:59,985 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:29:59] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:00,253 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-04 00:30:03,527 INFO vagas.coleta: [gupy] encontradas=116 aceitas=84 novas=0
+2026-12-04 00:30:03,528 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-04 00:30:04,021 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:04] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:08,044 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:08] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:08,664 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=74 novas=0
+2026-12-04 00:30:08,665 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-04 00:30:11,817 WARNING vagas.http: programathor.com.br: HTTP 429, nova tentativa em 15s
+2026-12-04 00:30:12,065 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:12] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:16,089 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:16] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:20,112 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:20] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:24,135 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:24] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:26,986 WARNING vagas.http: programathor.com.br: HTTP 429, nova tentativa em 30s
+2026-12-04 00:30:28,159 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:28] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:32,182 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:32] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:36,205 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:36] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:40,228 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:40] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:44,251 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:44] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:48,269 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:48] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:52,284 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:52] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:56,301 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:30:56] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:30:58,883 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-04 00:30:58,884 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-04 00:31:00,329 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:31:00] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:31:03,672 INFO vagas.coleta: [catho] encontradas=77 aceitas=49 novas=3
+2026-12-04 00:31:03,673 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-04 00:31:04,377 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:31:04] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:31:08,393 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:31:08] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:31:08,598 INFO vagas.coleta: [infojobs] encontradas=38 aceitas=33 novas=0
+2026-12-04 00:31:08,599 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-04 00:31:10,187 INFO vagas.coleta: [remotive] encontradas=15 aceitas=2 novas=0
+2026-12-04 00:31:10,187 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-04 00:31:12,421 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:31:12] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:31:16,440 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:31:16] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:31:20,455 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:31:20] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:31:22,658 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=28 novas=0
+2026-12-04 00:31:24,468 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:31:24] "GET /api/resumo HTTP/1.1" 200 -
+2026-12-04 00:31:24,479 INFO werkzeug: 127.0.0.1 - - [04/Dec/2026 00:31:24] "GET /api/vagas?q=&fonte=&modalidade=&status=ativas&dias=&ordem=coletada&pagina=1 HTTP/1.1" 200 -
+2026-12-04 11:42:09,358 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-04 11:42:12,629 INFO vagas.coleta: [gupy] encontradas=115 aceitas=85 novas=4
+2026-12-04 11:42:12,630 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-04 11:42:17,899 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=74 novas=0
+2026-12-04 11:42:17,900 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-04 11:42:22,815 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-04 11:42:22,816 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-04 11:42:27,611 INFO vagas.coleta: [catho] encontradas=76 aceitas=48 novas=1
+2026-12-04 11:42:27,612 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-04 11:42:32,576 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=35 novas=3
+2026-12-04 11:42:32,578 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-04 11:42:34,144 INFO vagas.coleta: [remotive] encontradas=16 aceitas=2 novas=0
+2026-12-04 11:42:34,145 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-04 11:42:34,432 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-04 11:43:01,835 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=28 novas=0
+2026-12-04 17:41:03,802 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-04 17:41:07,078 INFO vagas.coleta: [gupy] encontradas=115 aceitas=84 novas=3
+2026-12-04 17:41:07,079 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-04 17:41:12,763 INFO vagas.coleta: [nerdin] encontradas=74 aceitas=71 novas=13
+2026-12-04 17:41:12,764 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-04 17:41:17,816 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-04 17:41:17,817 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-04 17:41:22,626 INFO vagas.coleta: [catho] encontradas=77 aceitas=48 novas=3
+2026-12-04 17:41:22,627 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-04 17:41:27,683 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=34 novas=3
+2026-12-04 17:41:27,684 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-04 17:41:29,254 INFO vagas.coleta: [remotive] encontradas=16 aceitas=2 novas=0
+2026-12-04 17:41:29,255 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-04 17:41:41,726 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=29 novas=1
+2026-12-04 23:41:03,183 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-04 23:41:06,454 INFO vagas.coleta: [gupy] encontradas=115 aceitas=83 novas=0
+2026-12-04 23:41:06,455 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-04 23:41:11,582 INFO vagas.coleta: [nerdin] encontradas=74 aceitas=71 novas=0
+2026-12-04 23:41:11,584 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-04 23:41:16,526 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-04 23:41:16,527 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-04 23:41:21,316 INFO vagas.coleta: [catho] encontradas=76 aceitas=47 novas=3
+2026-12-04 23:41:21,316 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-04 23:41:26,178 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=34 novas=0
+2026-12-04 23:41:26,180 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-04 23:41:27,746 INFO vagas.coleta: [remotive] encontradas=16 aceitas=2 novas=0
+2026-12-04 23:41:27,748 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-04 23:41:28,014 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-04 23:41:55,418 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=28 novas=1
+2026-12-05 07:10:17,726 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-05 07:10:21,001 INFO vagas.coleta: [gupy] encontradas=115 aceitas=83 novas=0
+2026-12-05 07:10:21,002 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-05 07:10:26,793 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=0
+2026-12-05 07:10:26,795 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-05 07:10:31,734 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-05 07:10:31,735 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-05 07:10:36,706 INFO vagas.coleta: [catho] encontradas=76 aceitas=43 novas=0
+2026-12-05 07:10:36,707 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-05 07:10:41,620 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=34 novas=0
+2026-12-05 07:10:41,621 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-05 07:10:43,186 INFO vagas.coleta: [remotive] encontradas=15 aceitas=2 novas=0
+2026-12-05 07:10:43,187 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-05 07:10:47,401 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-05 07:11:02,664 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 30s
+2026-12-05 07:11:41,098 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=28 novas=1
+2026-12-05 11:41:04,316 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-05 11:41:07,592 INFO vagas.coleta: [gupy] encontradas=115 aceitas=82 novas=0
+2026-12-05 11:41:07,593 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-05 11:41:13,348 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=0
+2026-12-05 11:41:13,349 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-05 11:41:13,532 WARNING vagas.http: programathor.com.br: HTTP 429, nova tentativa em 15s
+2026-12-05 11:41:33,569 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-05 11:41:33,570 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-05 11:41:38,373 INFO vagas.coleta: [catho] encontradas=76 aceitas=43 novas=1
+2026-12-05 11:41:38,374 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-05 11:41:43,265 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=34 novas=0
+2026-12-05 11:41:43,267 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-05 11:41:44,831 INFO vagas.coleta: [remotive] encontradas=15 aceitas=2 novas=0
+2026-12-05 11:41:44,832 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-05 11:41:45,116 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-05 11:42:12,677 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=27 novas=4
+2026-12-05 17:41:01,290 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-05 17:41:04,563 INFO vagas.coleta: [gupy] encontradas=115 aceitas=78 novas=0
+2026-12-05 17:41:04,564 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-05 17:41:10,496 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=0
+2026-12-05 17:41:10,496 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-05 17:41:15,519 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-05 17:41:15,520 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-05 17:41:20,263 INFO vagas.coleta: [catho] encontradas=77 aceitas=44 novas=0
+2026-12-05 17:41:20,264 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-05 17:41:25,263 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=34 novas=0
+2026-12-05 17:41:25,263 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-05 17:41:26,826 INFO vagas.coleta: [remotive] encontradas=15 aceitas=2 novas=0
+2026-12-05 17:41:26,827 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-05 17:41:39,273 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=27 novas=1
+2026-12-05 23:41:03,339 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-05 23:41:06,681 INFO vagas.coleta: [gupy] encontradas=115 aceitas=78 novas=0
+2026-12-05 23:41:06,683 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-05 23:41:11,964 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=0
+2026-12-05 23:41:11,965 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-05 23:41:12,165 WARNING vagas.http: programathor.com.br: HTTP 429, nova tentativa em 15s
+2026-12-05 23:41:32,064 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-05 23:41:32,066 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-05 23:41:36,868 INFO vagas.coleta: [catho] encontradas=78 aceitas=49 novas=4
+2026-12-05 23:41:36,869 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-05 23:41:41,809 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=34 novas=0
+2026-12-05 23:41:41,811 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-05 23:41:43,378 INFO vagas.coleta: [remotive] encontradas=15 aceitas=2 novas=0
+2026-12-05 23:41:43,379 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-05 23:41:43,649 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-05 23:42:11,036 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=27 novas=1
+2026-12-06 11:43:53,596 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-06 11:43:56,883 INFO vagas.coleta: [gupy] encontradas=115 aceitas=78 novas=0
+2026-12-06 11:43:56,884 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-06 11:44:02,744 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=0
+2026-12-06 11:44:02,745 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-06 11:44:07,672 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-06 11:44:07,672 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-06 11:44:12,472 INFO vagas.coleta: [catho] encontradas=78 aceitas=47 novas=0
+2026-12-06 11:44:12,473 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-06 11:44:17,360 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=33 novas=0
+2026-12-06 11:44:17,361 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-06 11:44:18,931 INFO vagas.coleta: [remotive] encontradas=14 aceitas=2 novas=0
+2026-12-06 11:44:18,932 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-06 11:44:23,176 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-06 11:44:38,433 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 30s
+2026-12-06 11:45:16,905 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=27 novas=0
+2026-12-06 17:41:04,144 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-06 17:41:07,429 INFO vagas.coleta: [gupy] encontradas=115 aceitas=77 novas=0
+2026-12-06 17:41:07,430 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-06 17:41:13,119 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=0
+2026-12-06 17:41:13,120 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-06 17:41:13,321 WARNING vagas.http: programathor.com.br: HTTP 429, nova tentativa em 15s
+2026-12-06 17:41:33,234 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-06 17:41:33,235 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-06 17:41:38,036 INFO vagas.coleta: [catho] encontradas=77 aceitas=46 novas=0
+2026-12-06 17:41:38,037 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-06 17:41:42,987 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=33 novas=0
+2026-12-06 17:41:42,988 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-06 17:41:44,560 INFO vagas.coleta: [remotive] encontradas=14 aceitas=2 novas=0
+2026-12-06 17:41:44,561 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-06 17:41:57,030 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=28 novas=0
+2026-12-06 23:41:03,083 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-06 23:41:06,361 INFO vagas.coleta: [gupy] encontradas=115 aceitas=74 novas=0
+2026-12-06 23:41:06,362 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-06 23:41:12,154 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=0
+2026-12-06 23:41:12,155 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-06 23:41:12,347 WARNING vagas.http: programathor.com.br: HTTP 429, nova tentativa em 15s
+2026-12-06 23:41:32,242 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-06 23:41:32,243 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-06 23:41:37,036 INFO vagas.coleta: [catho] encontradas=76 aceitas=45 novas=2
+2026-12-06 23:41:37,037 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-06 23:41:41,890 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=33 novas=0
+2026-12-06 23:41:41,892 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-06 23:41:43,656 INFO vagas.coleta: [remotive] encontradas=14 aceitas=2 novas=0
+2026-12-06 23:41:43,657 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-06 23:41:43,830 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-06 23:41:59,010 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 30s
+2026-12-06 23:42:41,425 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=27 novas=0
+2026-12-07 10:15:42,682 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-07 10:15:46,019 INFO vagas.coleta: [gupy] encontradas=115 aceitas=76 novas=3
+2026-12-07 10:15:46,019 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-07 10:15:51,149 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=2
+2026-12-07 10:15:51,150 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-07 10:15:56,092 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-07 10:15:56,093 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-07 10:16:00,813 INFO vagas.coleta: [catho] encontradas=76 aceitas=45 novas=0
+2026-12-07 10:16:00,814 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-07 10:16:05,659 INFO vagas.coleta: [infojobs] encontradas=39 aceitas=33 novas=0
+2026-12-07 10:16:05,660 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-07 10:16:07,231 INFO vagas.coleta: [remotive] encontradas=14 aceitas=2 novas=0
+2026-12-07 10:16:07,232 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-07 10:16:07,489 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-07 10:16:22,731 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 30s
+2026-12-07 10:17:05,178 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=27 novas=0
+2026-12-07 11:41:03,123 INFO vagas.coleta: [gupy] coletando: python, analista de dados
+2026-12-07 11:41:06,390 INFO vagas.coleta: [gupy] encontradas=115 aceitas=77 novas=2
+2026-12-07 11:41:06,390 INFO vagas.coleta: [nerdin] coletando: python, analista de dados
+2026-12-07 11:41:11,543 INFO vagas.coleta: [nerdin] encontradas=75 aceitas=72 novas=0
+2026-12-07 11:41:11,543 INFO vagas.coleta: [programathor] coletando: python, analista de dados
+2026-12-07 11:41:16,474 INFO vagas.coleta: [programathor] encontradas=11 aceitas=11 novas=0
+2026-12-07 11:41:16,475 INFO vagas.coleta: [catho] coletando: python, analista de dados
+2026-12-07 11:41:21,272 INFO vagas.coleta: [catho] encontradas=76 aceitas=45 novas=2
+2026-12-07 11:41:21,273 INFO vagas.coleta: [infojobs] coletando: python, analista de dados
+2026-12-07 11:41:26,127 INFO vagas.coleta: [infojobs] encontradas=38 aceitas=32 novas=2
+2026-12-07 11:41:26,128 INFO vagas.coleta: [remotive] coletando: python, analista de dados
+2026-12-07 11:41:27,710 INFO vagas.coleta: [remotive] encontradas=14 aceitas=2 novas=0
+2026-12-07 11:41:27,710 INFO vagas.coleta: [linkedin] coletando: python, analista de dados
+2026-12-07 11:41:27,899 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-07 11:41:43,152 WARNING vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 30s
+2026-12-07 11:42:25,603 INFO vagas.coleta: [linkedin] encontradas=40 aceitas=27 novas=0
+2026-12-07 15:53:31,066 INFO MainThread waitress: Serving on http://0.0.0.0:8050
+2026-12-07 15:53:50,698 INFO coleta-painel vagas.coleta: coleta: 9 termos x 5 fontes (categorias=consultor,gestor, niveis=pleno)
+2026-12-07 15:53:50,774 INFO coleta_4 vagas.coleta: [remotive] coletando 5 termos
+2026-12-07 15:53:50,775 INFO coleta_1 vagas.coleta: [catho] coletando 9 termos
+2026-12-07 15:53:50,776 INFO coleta_2 vagas.coleta: [nerdin] coletando 9 termos
+2026-12-07 15:53:50,776 INFO coleta_0 vagas.coleta: [gupy] coletando 9 termos
+2026-12-07 15:53:50,776 INFO coleta_3 vagas.coleta: [infojobs] coletando 9 termos
+2026-12-07 15:53:56,847 INFO coleta_4 vagas.coleta: [remotive] encontradas=14 aceitas=0 novas=0
+2026-12-07 15:54:03,132 INFO coleta_0 vagas.coleta: [gupy] encontradas=3 aceitas=2 novas=2
+2026-12-07 15:54:10,934 INFO coleta_2 vagas.coleta: [nerdin] encontradas=14 aceitas=3 novas=3
+2026-12-07 15:54:13,651 INFO coleta_3 vagas.coleta: [infojobs] encontradas=77 aceitas=3 novas=3
+2026-12-07 15:54:15,031 INFO coleta_1 vagas.coleta: [catho] encontradas=141 aceitas=25 novas=24
+2026-12-07 15:55:57,865 INFO MainThread waitress: Serving on http://0.0.0.0:8050
+2026-12-07 15:56:19,845 INFO coleta-painel vagas.coleta: coleta: 36 termos x 7 fontes (categorias=programador,analista,gestor,consultor, niveis=junior,pleno)
+2026-12-07 15:56:19,906 INFO coleta_3 vagas.coleta: [catho] coletando 36 termos
+2026-12-07 15:56:19,910 INFO coleta_5 vagas.coleta: [remotive] coletando 10 termos
+2026-12-07 15:56:19,911 INFO coleta_4 vagas.coleta: [infojobs] coletando 36 termos
+2026-12-07 15:56:19,915 INFO coleta_0 vagas.coleta: [gupy] coletando 36 termos
+2026-12-07 15:56:19,916 INFO coleta_6 vagas.coleta: [linkedin] coletando 36 termos
+2026-12-07 15:56:19,916 INFO coleta_2 vagas.coleta: [programathor] coletando 36 termos
+2026-12-07 15:56:19,918 INFO coleta_1 vagas.coleta: [nerdin] coletando 36 termos
+2026-12-07 15:56:20,231 WARNING coleta_6 vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 15s
+2026-12-07 15:56:25,175 INFO coleta_2 vagas.coleta: [programathor] encontradas=12 aceitas=12 novas=8
+2026-12-07 15:56:33,470 INFO coleta_5 vagas.coleta: [remotive] encontradas=14 aceitas=2 novas=2
+2026-12-07 15:56:35,451 WARNING coleta_6 vagas.http: www.linkedin.com: HTTP 429, nova tentativa em 30s
+2026-12-07 15:57:14,171 INFO coleta_0 vagas.coleta: [gupy] encontradas=191 aceitas=101 novas=90
+2026-12-07 15:57:49,706 INFO coleta_1 vagas.coleta: [nerdin] encontradas=103 aceitas=70 novas=51
+2026-12-07 15:57:58,451 INFO coleta_4 vagas.coleta: [infojobs] encontradas=293 aceitas=59 novas=56
+2026-12-07 15:57:59,707 INFO coleta_3 vagas.coleta: [catho] encontradas=548 aceitas=169 novas=141
+2026-12-07 15:59:26,176 INFO coleta_6 vagas.coleta: [linkedin] encontradas=296 aceitas=150 novas=146
+2026-12-07 15:59:48,805 INFO MainThread waitress: Serving on http://0.0.0.0:8050
+2026-12-07 16:00:53,435 INFO MainThread waitress: Serving on http://0.0.0.0:8050
+2026-12-07 16:01:50,403 INFO MainThread vagas.coleta: coleta: 5 termos x 2 fontes (categorias=gestor, niveis=pleno)
+2026-12-07 16:01:50,829 INFO coleta_0 vagas.coleta: [gupy] coletando 5 termos
+2026-12-07 16:01:50,835 INFO coleta_1 vagas.coleta: [nerdin] coletando 5 termos
+2026-12-07 16:01:56,992 INFO coleta_0 vagas.coleta: [gupy] encontradas=2 aceitas=1 novas=0
+2026-12-07 16:02:00,457 INFO coleta_1 vagas.coleta: [nerdin] encontradas=2 aceitas=0 novas=0
+2026-12-07 16:02:01,067 INFO MainThread vagas.coleta: coleta: 4 termos x 3 fontes (categorias=consultor, niveis=pleno)
+2026-12-07 16:02:01,534 INFO coleta_2 vagas.coleta: [catho] coletando 4 termos
+2026-12-07 16:02:01,543 INFO coleta_0 vagas.coleta: [gupy] coletando 4 termos
+2026-12-07 16:02:01,549 INFO coleta_1 vagas.coleta: [nerdin] coletando 4 termos
+2026-12-07 16:02:06,217 INFO coleta_0 vagas.coleta: [gupy] encontradas=1 aceitas=1 novas=1
+2026-12-07 16:02:11,348 INFO coleta_1 vagas.coleta: [nerdin] encontradas=13 aceitas=3 novas=3
+2026-12-07 16:02:12,226 INFO coleta_2 vagas.coleta: [catho] encontradas=95 aceitas=18 novas=18

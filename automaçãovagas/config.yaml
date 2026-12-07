@@ -1,0 +1,130 @@
+# Configuração da automação de vagas.
+# Edite à vontade: a próxima coleta já usa os valores novos (o painel relê este arquivo).
+
+busca:
+  # O que a coleta agendada busca e o que vem marcado no botão "Coletar agora".
+  # Chaves da seção "categorias" abaixo.
+  categorias: [programador, analista, gestor, consultor]
+  # junior, pleno, senior. Cada termo é buscado combinado com cada nível
+  # ("analista de sistemas junior", "analista de sistemas pleno"...). Vazio = qualquer nível.
+  niveis: [junior, pleno]
+  # Termos avulsos, além das categorias (ex.: python, power bi). Também combinados com os níveis.
+  termos_extras: []
+  # Quantas páginas de resultado buscar por termo em cada site.
+  max_paginas: 2
+
+filtros:
+  # Vagas cujo título contenha algum destes termos são descartadas (sem acento/maiúsculas).
+  excluir:
+    - estagio
+    - estagiario
+    - aprendiz
+    - desenvolvedor de negocios
+    - desenvolvimento de negocios
+    - programador de producao
+    - programador cnc
+    - programador de pcp
+    - consultor de vendas
+    - consultor comercial
+    - consultora de vendas
+    - consultora comercial
+    - executivo de vendas
+    - executivo comercial
+    - gerente de contas
+  # Deixe vazio para aceitar todas. Valores: remoto, hibrido, presencial
+  modalidades: []
+  # Ignora vagas publicadas há mais de N dias (0 = sem limite).
+  max_idade_dias: 30
+  # Vaga cujo título não diz o nível (comum em gestão e consultoria) entra mesmo assim?
+  aceitar_sem_nivel: true
+
+# Tipos de vaga.
+#   termos:    o que é buscado nos sites brasileiros (combinado com os níveis)
+#   termos_en: o que é buscado nos sites internacionais (Remotive), sem nível
+#   cargos:    palavras que, no TÍTULO, colocam a vaga nesta categoria. "*" no fim aceita
+#              continuação (desenvolvedor* = desenvolvedora, desenvolvedores)
+#   cargo_e_de_ti: o cargo já é de tecnologia. Se false, o título também precisa ter alguma
+#              palavra de "palavras_ti" (para não pegar "Analista Financeiro", "Gerente de Loja")
+categorias:
+  programador:
+    nome: Programador / Dev
+    termos: [desenvolvedor, programador, engenheiro de software, full stack]
+    termos_en: [developer, software engineer]
+    cargos: [desenvolvedor*, desenvolvedora*, programador*, programadora*, developer, dev,
+             engenheiro de software, engenheira de software, software engineer,
+             engenheiro de dados, engenheira de dados, data engineer,
+             engenheiro devops, devops engineer, devops, front-end, front end, frontend,
+             back-end, back end, backend, full stack, full-stack, fullstack]
+    cargo_e_de_ti: true
+  analista:
+    nome: Analista de TI
+    termos: [analista de sistemas, analista de dados, analista de suporte, analista de ti,
+             analista de qa]
+    termos_en: [data analyst, qa analyst, business analyst]
+    cargos: [analista, analyst, tester, qa, quality assurance]
+  gestor:
+    nome: Gestão de TI
+    termos: [coordenador de ti, gerente de projetos ti, product owner, scrum master, tech lead]
+    termos_en: [product owner, scrum master, project manager]
+    cargos: [gerente, gestor, gestora, coordenador*, coordenadora*, lider, supervisor*,
+             supervisora*, head, manager, product owner, scrum master, agile master, agilista,
+             tech lead, tech leader, team lead, team leader]
+  consultor:
+    nome: Consultor de TI
+    termos: [consultor sap, consultor totvs, consultor de ti, consultor de sistemas]
+    termos_en: [it consultant, sap consultant]
+    cargos: [consultor*, consultora*, consultant]
+
+# Palavras que, no título, mostram que a vaga é de tecnologia (ver cargo_e_de_ti).
+palavras_ti: [ti, it, tecnologia, informatica, computacao, sistema*, software, dados, data,
+              bi, business intelligence, power bi, analytics, big data, etl, banco de dados,
+              dba, sql, desenvolvimento de software, desenvolvimento de sistemas, desenvolvedor*,
+              programador*, programacao, infra, infraestrutura, cloud, aws, azure, gcp, devops,
+              devsecops, sre, redes, seguranca da informacao, ciberseguranca, cybersecurity,
+              cyber, suporte, service desk, help desk, helpdesk, qa, quality assurance, teste*,
+              testing, rpa, erp, crm, sap, abap, totvs, protheus, datasul, salesforce, oracle,
+              python, java, javascript, typescript, .net, c#, php, node*, react*, angular,
+              flutter, kotlin, swift, golang, mobile, android, ios, web, front-end, back-end,
+              full stack, ux, ui, produtos digitais, produto digital, scrum, agil, agile,
+              product owner, product manager, tech, machine learning, inteligencia artificial,
+              ia, ai, ciencia de dados, data science, api, implantacao de sistemas,
+              governanca de ti, projetos de ti, telecom*, hardware, linux,
+              lider tecnico, arquiteto de software, arquiteto de solucoes]
+
+fontes:
+  gupy:
+    ativo: true
+  nerdin:
+    ativo: true
+  programathor:
+    ativo: true
+  catho:
+    ativo: true
+  infojobs:
+    ativo: true
+  remotive:
+    ativo: true
+  linkedin:
+    ativo: true
+    # geoId do LinkedIn: 106057199 = Brasil
+    geo_id: "106057199"
+    # Intervalo maior e só 1 página por termo para evitar bloqueio (HTTP 429)
+    atraso_segundos: 4
+    max_paginas: 1
+  indeed:
+    # Indeed bloqueia clientes automatizados (HTTP 403); fica desligado.
+    ativo: false
+
+http:
+  atraso_segundos: 1.5
+  timeout: 30
+  tentativas: 3
+
+dashboard:
+  host: 127.0.0.1
+  porta: 8050
+
+# Banco de dados. O PostgreSQL do Docker (docker compose up) fica em 127.0.0.1:5435.
+# Dentro do Docker a aplicação usa a variável VAGAS_BANCO, que tem prioridade sobre esta linha.
+# Para voltar ao arquivo SQLite: banco: data/vagas.db
+banco: postgresql://vagas:vagas@127.0.0.1:5435/vagas

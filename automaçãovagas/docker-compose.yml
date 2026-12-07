@@ -1,0 +1,42 @@
+# Banco PostgreSQL + aplicação. Suba com "Iniciar Vagas.exe" ou: docker compose up -d --build
+# Painel: http://127.0.0.1:8050   Banco: postgresql://vagas:vagas@127.0.0.1:5435/vagas
+name: automacao-vagas
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: vagas
+      POSTGRES_PASSWORD: vagas
+      POSTGRES_DB: vagas
+      TZ: America/Sao_Paulo
+    volumes:
+      - banco:/var/lib/postgresql/data
+    ports:
+      # só nesta máquina; 5435 porque 5432/5433 costumam estar em uso
+      - "127.0.0.1:5435:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vagas -d vagas"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      VAGAS_BANCO: postgresql://vagas:vagas@db:5432/vagas
+      # o config.yaml do projeto (montado abaixo) vale sem precisar recriar a imagem
+      VAGAS_CONFIG: /projeto/config.yaml
+    volumes:
+      - ./:/projeto:ro
+      - ./logs:/app/logs
+    ports:
+      - "127.0.0.1:8050:8050"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  banco:

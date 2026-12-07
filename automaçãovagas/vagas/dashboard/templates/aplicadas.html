@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vagas aplicadas</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<header>
+  <h1>Vagas de TI</h1>
+  <nav>
+    <a href="/">Painel</a>
+    <a href="/aplicadas" class="ativo">Aplicadas <span id="nAplicadas" class="badge"></span></a>
+  </nav>
+  <div class="acoes-topo">
+    <a class="botao" href="/api/candidaturas.csv">Exportar CSV</a>
+    <button id="btnNova" class="primario">+ Registrar candidatura</button>
+  </div>
+</header>
+<main>
+  <section class="kpis">
+    <div class="card kpi"><div class="rot">Candidaturas</div><div class="val" id="kTotal">–</div></div>
+    <div class="card kpi"><div class="rot">Em andamento</div><div class="val" id="kAndamento">–</div></div>
+    <div class="card kpi"><div class="rot">Entrevistas e testes</div><div class="val" id="kEntrevistas">–</div></div>
+    <div class="card kpi"><div class="rot">Propostas e contratações</div><div class="val" id="kPropostas">–</div></div>
+  </section>
+
+  <section class="card">
+    <div class="etapas-filtro" id="etapas"></div>
+    <div class="filtros">
+      <input type="search" id="fQ" placeholder="Buscar por título, empresa, anotação…">
+      <select id="fOrdem">
+        <option value="recentes">Aplicadas mais recentes</option>
+        <option value="antigas">Aplicadas mais antigas</option>
+        <option value="empresa">Empresa A–Z</option>
+        <option value="atualizadas">Atualizadas recentemente</option>
+      </select>
+      <span class="contagem" id="contagem"></span>
+    </div>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<dialog id="dlgNova">
+  <form id="formNova" method="dialog">
+    <h2>Registrar candidatura</h2>
+    <p class="sub">Para vagas em que você se candidatou fora do painel. As vagas marcadas como
+      “Aplicada” no painel entram aqui sozinhas.</p>
+    <label class="campo"><span>Título da vaga *</span><input id="nTitulo" required maxlength="500"></label>
+    <div class="campos2">
+      <label class="campo"><span>Empresa</span><input id="nEmpresa" maxlength="500"></label>
+      <label class="campo"><span>Local</span><input id="nLocal" maxlength="500"></label>
+    </div>
+    <label class="campo"><span>Link da vaga</span><input id="nUrl" type="url" placeholder="https://…" maxlength="500"></label>
+    <div class="campos2">
+      <label class="campo"><span>Modalidade</span>
+        <select id="nModalidade">
+          <option value="">Não informada</option>
+          <option value="remoto">Remoto</option>
+          <option value="hibrido">Híbrido</option>
+          <option value="presencial">Presencial</option>
+        </select></label>
+      <label class="campo"><span>Salário</span><input id="nSalario" maxlength="500"></label>
+    </div>
+    <div class="campos2">
+      <label class="campo"><span>Data em que aplicou</span><input id="nData" type="date"></label>
+      <label class="campo"><span>Etapa</span><select id="nEtapa"></select></label>
+    </div>
+    <label class="campo"><span>Anotações</span><textarea id="nObs" rows="3" maxlength="5000"></textarea></label>
+    <p class="msg-erro" id="nErro"></p>
+    <div class="botoes">
+      <button type="button" id="nCancelar">Cancelar</button>
+      <button type="submit" class="primario">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="aviso" id="aviso"></div>
+
+<script src="{{ url_for('static', filename='comum.js') }}"></script>
+<script>
+let ETAPAS = [];
+let ETAPA_NOME = {};
+let ITENS = [];
+let etapaFiltro = "";
+const EM_ANDAMENTO = ["aplicada", "em_analise", "entrevista", "teste_tecnico", "proposta"];
+
+function hojeISO() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+async function carregar() {
+  const r = await api("/api/candidaturas");
+  ITENS = r.itens;
+  $("nAplicadas").textContent = ITENS.length || "";
+  const conta = (etapas) => ITENS.filter(c => etapas.includes(c.etapa)).length;
+  $("kTotal").textContent = fmt.format(ITENS.length);
+  $("kAndamento").textContent = fmt.format(conta(EM_ANDAMENTO));
+  $("kEntrevistas").textContent = fmt.format(conta(["entrevista", "teste_tecnico"]));
+  $("kPropostas").textContent = fmt.format(conta(["proposta", "contratado"]));
+  desenharEtapas();
+  desenharLista();
+}
+
+function desenharEtapas() {
+  const caixa = $("etapas"); caixa.replaceChildren();
+  const botao = (chave, nome, n) => el("button", {
+    class: (etapaFiltro === chave ? "ativo " : "") + (chave ? "etapa-" + chave : ""),
+    onclick: () => { etapaFiltro = chave; desenharEtapas(); desenharLista(); } },
+    chave ? el("span", { class: "etapa-ponto" }) : null, `${nome} (${n})`);
+  caixa.append(botao("", "Todas", ITENS.length));
+  for (const e of ETAPAS) {
+    const n = ITENS.filter(c => c.etapa === e.chave).length;
+    if (n || etapaFiltro === e.chave) caixa.append(botao(e.chave, e.nome, n));
+  }
+}
+
+function filtrados() {
+  const q = $("fQ").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  let lista = ITENS.filter(c => !etapaFiltro || c.etapa === etapaFiltro);
+  if (q) {
+    const palavras = q.split(/\s+/);
+    lista = lista.filter(c => {
+      const alvo = norm([c.titulo, c.empresa, c.local, c.observacoes, c.fonte].join(" "));
+      return palavras.every(p => alvo.includes(p));
+    });
+  }
+  const ordem = $("fOrdem").value;
+  const cmp = {
+    recentes: (a, b) => (b.aplicada_em || "").localeCompare(a.aplicada_em || "") || b.id - a.id,
+    antigas: (a, b) => (a.aplicada_em || "").localeCompare(b.aplicada_em || "") || a.id - b.id,
+    empresa: (a, b) => (a.empresa || "").localeCompare(b.empresa || "", "pt-BR"),
+    atualizadas: (a, b) => (b.atualizada_em || "").localeCompare(a.atualizada_em || ""),
+  }[ordem];
+  return lista.sort(cmp);
+}
+
+function desenharLista() {
+  const lista = $("lista"); lista.replaceChildren();
+  const itens = filtrados();
+  $("contagem").textContent = `${fmt.format(itens.length)} candidaturas`;
+  if (!ITENS.length) {
+    lista.append(el("div", { class: "vazio" },
+      "Nenhuma candidatura ainda. No ", el("a", { href: "/", text: "painel" }),
+      ", clique em “Aplicada” numa vaga, ou registre uma candidatura feita em outro lugar."));
+    return;
+  }
+  if (!itens.length) lista.append(el("div", { class: "vazio", text: "Nenhuma candidatura com esses filtros." }));
+  for (const c of itens) lista.append(cartao(c));
+}
+
+async function salvar(c, campos, indicador) {
+  try {
+    await api(`/api/candidaturas/${c.id}`, { method: "PATCH", json: campos });
+  } catch (e) { avisar(e.message); return false; }
+  Object.assign(c, campos);
+  if (indicador) {
+    indicador.classList.add("mostrar");
+    setTimeout(() => indicador.classList.remove("mostrar"), 1500);
+  }
+  return true;
+}
+
+function cartao(c) {
+  const info = el("div", { class: "info" });
+  for (const x of [c.empresa, c.local, MODAL[c.modalidade], c.salario]) if (x) info.append(el("span", { text: x }));
+  const salvo = el("span", { class: "salvo", text: "✓ salvo" });
+
+  const etapa = el("select", { onchange: async () => {
+    if (await salvar(c, { etapa: etapa.value }, salvo)) { carregar(); }
+  } }, ...ETAPAS.map(e => el("option", { value: e.chave, text: e.nome })));
+  etapa.value = c.etapa;
+
+  const data = el("input", { type: "date", value: c.aplicada_em, onchange: () => {
+    if (data.value) salvar(c, { aplicada_em: data.value }, salvo).then(ok => ok && desenharLista());
+  } });
+
+  let esperaObs;
+  const obs = el("textarea", { placeholder: "Anotações: contato do recrutador, próximos passos, salário combinado…",
+    rows: 2, maxlength: 5000 });
+  obs.value = c.observacoes || "";
+  const salvarObs = () => {
+    clearTimeout(esperaObs);
+    if (obs.value !== (c.observacoes || "")) salvar(c, { observacoes: obs.value }, salvo);
+  };
+  obs.addEventListener("input", () => { clearTimeout(esperaObs); esperaObs = setTimeout(salvarObs, 800); });
+  obs.addEventListener("blur", salvarObs);
+
+  const remover = el("button", { class: "perigo", text: "Remover", onclick: async () => {
+    const msg = c.vaga_id
+      ? "Remover esta candidatura? A vaga volta para “Interesse” no painel e as anotações são apagadas."
+      : "Remover esta candidatura? As anotações são apagadas.";
+    if (!confirm(msg)) return;
+    try { await api(`/api/candidaturas/${c.id}`, { method: "DELETE" }); }
+    catch (e) { avisar(e.message); return; }
+    avisar("Candidatura removida.");
+    carregar();
+  } });
+
+  const titulo = c.url
+    ? el("a", { class: "titulo", href: urlSegura(c.url), target: "_blank", rel: "noopener noreferrer", text: c.titulo })
+    : el("strong", { text: c.titulo });
+  return el("div", { class: "vaga cand" },
+    el("div", { class: "linha1" },
+      titulo,
+      el("span", { class: "fonte", text: NOMES[c.fonte] || c.fonte || "manual" }),
+      c.senioridade ? el("span", { class: "chip nivel", text: nivelTexto(c.senioridade) }) : null,
+      el("span", { class: "quando", text: `aplicada ${dataCurta(c.aplicada_em)}` })),
+    info,
+    el("div", { class: "controles" },
+      el("label", { class: "etapa-" + c.etapa }, el("span", { class: "etapa-ponto" }), "Etapa", etapa),
+      el("label", {}, "Aplicada em", data),
+      remover, salvo),
+    obs);
+}
+
+// ---------- nova candidatura ----------
+$("btnNova").addEventListener("click", () => {
+  $("formNova").reset();
+  $("nData").value = hojeISO();
+  $("nEtapa").value = "aplicada";
+  $("nErro").textContent = "";
+  $("dlgNova").showModal();
+  $("nTitulo").focus();
+});
+$("nCancelar").addEventListener("click", () => $("dlgNova").close());
+$("formNova").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const dados = { titulo: $("nTitulo").value, empresa: $("nEmpresa").value, local: $("nLocal").value,
+    url: $("nUrl").value, modalidade: $("nModalidade").value, salario: $("nSalario").value,
+    aplicada_em: $("nData").value, etapa: $("nEtapa").value, observacoes: $("nObs").value };
+  try { await api("/api/candidaturas", { method: "POST", json: dados }); }
+  catch (e) { $("nErro").textContent = e.message; return; }
+  $("dlgNova").close();
+  avisar("Candidatura registrada.");
+  carregar();
+});
+
+let espera;
+$("fQ").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(desenharLista, 200); });
+$("fOrdem").addEventListener("change", desenharLista);
+
+api("/api/opcoes").then(o => {
+  ETAPAS = o.etapas;
+  ETAPA_NOME = Object.fromEntries(ETAPAS.map(e => [e.chave, e.nome]));
+  $("nEtapa").replaceChildren(...ETAPAS.map(e => el("option", { value: e.chave, text: e.nome })));
+  carregar();
+});
+</script>
+</body>
+</html>

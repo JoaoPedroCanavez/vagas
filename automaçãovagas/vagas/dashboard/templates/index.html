@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de vagas</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<header>
+  <h1>Vagas de TI</h1>
+  <nav>
+    <a href="/" class="ativo">Painel</a>
+    <a href="/aplicadas">Aplicadas <span id="nAplicadas" class="badge"></span></a>
+  </nav>
+  <div class="acoes-topo">
+    <span id="statusColeta" class="meta"></span>
+    <button id="btnColetar" class="primario">Coletar agora</button>
+  </div>
+  <div class="progresso"><div id="barraColeta"></div></div>
+</header>
+<main>
+  <section class="kpis">
+    <div class="card kpi"><div class="rot">Vagas no banco</div><div class="val" id="kTotal">–</div></div>
+    <div class="card kpi"><div class="rot">Novas nas últimas 24 h</div><div class="val" id="kNovas">–</div></div>
+    <div class="card kpi"><div class="rot">Marcadas com interesse</div><div class="val" id="kInteresse">–</div></div>
+    <a class="card kpi" href="/aplicadas"><div class="rot">Candidaturas feitas →</div><div class="val" id="kAplicadas">–</div></a>
+  </section>
+
+  <section class="graficos">
+    <div class="card"><h2>Vagas por tipo</h2><div id="gCategoria"></div></div>
+    <div class="card"><h2>Vagas por fonte</h2><div id="gFonte"></div></div>
+    <div class="card"><h2>Vagas novas por dia <small>(últimos 14 dias)</small></h2><div id="gDia"></div></div>
+    <div class="card"><h2>Última coleta por fonte</h2>
+      <table class="exec"><tbody id="tExec"></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <div class="filtros">
+      <input type="search" id="fQ" placeholder="Buscar por título, empresa, local, tag…">
+      <select id="fCategoria"><option value="">Todos os tipos</option></select>
+      <select id="fNivel">
+        <option value="">Qualquer nível</option>
+        <option value="junior">Júnior</option>
+        <option value="pleno">Pleno</option>
+        <option value="senior">Sênior</option>
+        <option value="nao_informado">Nível não informado</option>
+      </select>
+      <select id="fFonte"><option value="">Todas as fontes</option></select>
+      <select id="fModalidade">
+        <option value="">Qualquer modalidade</option>
+        <option value="remoto">Remoto</option>
+        <option value="hibrido">Híbrido</option>
+        <option value="presencial">Presencial</option>
+        <option value="indefinida">Não informada</option>
+      </select>
+      <select id="fStatus">
+        <option value="pendentes">Pendentes (sem aplicadas e descartadas)</option>
+        <option value="nova">Novas</option>
+        <option value="interesse">Interesse</option>
+        <option value="aplicada">Aplicadas</option>
+        <option value="descartada">Descartadas</option>
+        <option value="todas">Todas</option>
+      </select>
+      <select id="fDias">
+        <option value="">Qualquer data</option>
+        <option value="1">Coletadas em 24 h</option>
+        <option value="7">Últimos 7 dias</option>
+        <option value="30">Últimos 30 dias</option>
+      </select>
+      <select id="fOrdem">
+        <option value="coletada">Mais recentes (coleta)</option>
+        <option value="publicada">Mais recentes (publicação)</option>
+        <option value="titulo">Título A–Z</option>
+      </select>
+      <span class="contagem" id="contagem"></span>
+    </div>
+    <div id="lista"></div>
+    <div class="paginacao" id="paginacao"></div>
+  </section>
+</main>
+
+<dialog id="dlgColeta">
+  <form id="formColeta" method="dialog">
+    <h2>Nova coleta</h2>
+    <p class="sub">Cada tipo de vaga é buscado combinado com cada nível em todos os sites marcados.</p>
+    <fieldset>
+      <legend>Tipos de vaga</legend>
+      <div class="opcoes largas" id="cCategorias"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Nível</legend>
+      <div class="opcoes" id="cNiveis"></div>
+      <p class="estimativa">Sem nenhum marcado, busca qualquer nível. Vagas que não dizem o nível no título entram também.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Sites</legend>
+      <div class="opcoes" id="cFontes"></div>
+    </fieldset>
+    <label class="campo">
+      <span>Termos extras <small>(opcional, separados por vírgula)</small></span>
+      <input id="cExtras" placeholder="ex.: python, power bi, react">
+    </label>
+    <p class="estimativa" id="cEstimativa"></p>
+    <p class="msg-erro" id="cErro"></p>
+    <div class="botoes">
+      <button type="button" id="cPadrao">Restaurar padrão</button>
+      <button type="button" id="cCancelar">Cancelar</button>
+      <button type="submit" class="primario" id="cIniciar">Iniciar coleta</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="dica" id="dica"></div>
+<div class="aviso" id="aviso"></div>
+
+<script src="{{ url_for('static', filename='comum.js') }}"></script>
+<script>
+const STATUS = [["interesse", "Interesse"], ["aplicada", "Aplicada"], ["descartada", "Descartar"], ["nova", "Voltar p/ nova"]];
+let pagina = 1;
+let OPCOES = null;
+let CATEGORIA_NOME = {};
+let coletaRodando = false;
+
+const svgEl = (tag, attrs = {}) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+};
+
+// ---------- dica (tooltip) ----------
+const dica = $("dica");
+function mostrarDica(ev, texto) {
+  dica.textContent = texto; dica.style.display = "block";
+  dica.style.left = (ev.clientX + 12) + "px"; dica.style.top = (ev.clientY - 28) + "px";
+}
+const esconderDica = () => dica.style.display = "none";
+
+// ---------- gráficos ----------
+function barrasHorizontais(alvo, dados, rotuloDe, rotuloAria) {
+  alvo.replaceChildren();
+  if (!dados.length) { alvo.append(el("div", { class: "vazio", text: "Sem dados ainda" })); return; }
+  const L = 300, rotulo = 104, linha = 24, H = dados.length * linha;
+  const max = Math.max(...dados.map(d => d.n));
+  const svg = svgEl("svg", { viewBox: `0 0 ${L} ${H}`, width: "100%", role: "img", "aria-label": rotuloAria });
+  dados.forEach((d, i) => {
+    const y = i * linha, w = Math.max(2, (L - rotulo - 44) * d.n / max);
+    const nome = rotuloDe(d);
+    const g = svgEl("g", { class: "item" });
+    const t = svgEl("text", { x: rotulo - 8, y: y + 16, "text-anchor": "end" });
+    t.textContent = nome.length > 17 ? nome.slice(0, 16) + "…" : nome;
+    const r = svgEl("rect", { class: "barra", x: rotulo, y: y + 6, width: w, height: 14, rx: 4 });
+    const v = svgEl("text", { class: "val", x: rotulo + w + 6, y: y + 17 });
+    v.textContent = fmt.format(d.n);
+    const hit = svgEl("rect", { class: "alvo", x: 0, y, width: L, height: linha });
+    g.append(t, r, v, hit);
+    g.addEventListener("mousemove", ev => mostrarDica(ev, `${nome}: ${fmt.format(d.n)} vagas`));
+    g.addEventListener("mouseleave", esconderDica);
+    svg.append(g);
+  });
+  alvo.append(svg);
+}
+
+function colunasPorDia(alvo, dados) {
+  alvo.replaceChildren();
+  const L = 420, H = 150, base = H - 20, topo = 10, esq = 26;
+  const max = Math.max(1, ...dados.map(d => d.n));
+  const escala = (v) => base - (base - topo) * v / max;
+  const svg = svgEl("svg", { viewBox: `0 0 ${L} ${H}`, width: "100%", role: "img",
+                             "aria-label": "Vagas novas por dia" });
+  for (const v of [0, Math.round(max / 2), max]) {
+    const y = escala(v);
+    svg.append(svgEl("line", { class: "grade", x1: esq, x2: L, y1: y, y2: y }));
+    const t = svgEl("text", { x: esq - 4, y: y + 4, "text-anchor": "end" }); t.textContent = v; svg.append(t);
+  }
+  const passo = (L - esq) / dados.length, larg = Math.min(18, passo - 4);
+  dados.forEach((d, i) => {
+    const x = esq + i * passo + (passo - larg) / 2, y = escala(d.n);
+    const g = svgEl("g", { class: "item" });
+    if (d.n > 0) {
+      const h = base - y, r = Math.min(4, h);
+      g.append(svgEl("path", { class: "barra",
+        d: `M${x},${base} V${y + r} Q${x},${y} ${x + r},${y} H${x + larg - r} Q${x + larg},${y} ${x + larg},${y + r} V${base} Z` }));
+    }
+    if (i % 2 === 1 || i === dados.length - 1) {
+      const t = svgEl("text", { x: x + larg / 2, y: H - 4, "text-anchor": "middle" });
+      t.textContent = d.dia.slice(8, 10) + "/" + d.dia.slice(5, 7); g.append(t);
+    }
+    g.append(svgEl("rect", { class: "alvo", x: esq + i * passo, y: 0, width: passo, height: base }));
+    const rot = new Date(d.dia + "T12:00").toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
+    g.addEventListener("mousemove", ev => mostrarDica(ev, `${rot}: ${fmt.format(d.n)} novas`));
+    g.addEventListener("mouseleave", esconderDica);
+    svg.append(g);
+  });
+  alvo.append(svg);
+}
+
+function tabelaExecucoes(execs) {
+  const corpo = $("tExec"); corpo.replaceChildren();
+  if (!execs.length) { corpo.append(el("tr", {}, el("td", { text: "Nenhuma coleta ainda." }))); return; }
+  for (const e of execs) {
+    const estado = e.erro
+      ? el("span", { class: "estado erro", title: e.erro }, el("span", { class: "ic", text: "!" }), "erro")
+      : el("span", { class: "estado ok" }, el("span", { class: "ic", text: "✓" }), "ok");
+    corpo.append(el("tr", {},
+      el("td", { text: NOMES[e.fonte] || e.fonte }),
+      el("td", {}, estado),
+      el("td", { class: "num", text: `${e.novas} novas` }),
+      el("td", { class: "num", text: dataCurta(e.inicio) + " " + (e.inicio || "").slice(11, 16) })));
+  }
+}
+
+// ---------- coleta: progresso ----------
+function mostrarProgresso(coleta) {
+  const btn = $("btnColetar");
+  btn.disabled = coleta.rodando;
+  btn.textContent = coleta.rodando ? "Coletando…" : "Coletar agora";
+  const prog = Object.entries(coleta.progresso || {});
+  if (!coleta.rodando) {
+    $("statusColeta").textContent = ""; $("statusColeta").title = "";
+    $("barraColeta").style.width = "0";
+    return;
+  }
+  // cada site pesa igual (o Programathor, por exemplo, lê poucas páginas e termina logo)
+  const fracoes = prog.map(([, p]) => p.fim ? 1 : (p.total ? (p.feito || 0) / p.total : 0));
+  const pct = fracoes.length ? Math.round(100 * fracoes.reduce((a, b) => a + b, 0) / fracoes.length) : 0;
+  const pendentes = prog.filter(([, p]) => !p.fim).length;
+  $("statusColeta").textContent = `Coletando… ${pct}%` +
+    (pendentes ? ` · ${pendentes} ${pendentes === 1 ? "site" : "sites"} em andamento` : "");
+  $("statusColeta").title = prog.map(([f, p]) => `${NOMES[f] || f}: ${p.feito || 0}/${p.total || 0}` +
+    (p.termo && !p.fim ? ` (${p.termo})` : "") + (p.fim ? " ✓" : "")).join("\n");
+  $("barraColeta").style.width = Math.max(3, pct) + "%";
+}
+
+// ---------- dados ----------
+async function carregarOpcoes() {
+  OPCOES = await api("/api/opcoes");
+  CATEGORIA_NOME = Object.fromEntries(OPCOES.categorias.map(c => [c.chave, c.nome]));
+  const sc = $("fCategoria");
+  for (const c of OPCOES.categorias) sc.append(el("option", { value: c.chave, text: c.nome }));
+  sc.append(el("option", { value: "outras", text: "Outras (fora dos tipos)" }));
+  const sf = $("fFonte");
+  for (const f of OPCOES.fontes) sf.append(el("option", { value: f.chave, text: NOMES[f.chave] || f.chave }));
+}
+
+async function carregarResumo() {
+  const r = await api("/api/resumo");
+  $("kTotal").textContent = fmt.format(r.kpi.total);
+  $("kNovas").textContent = fmt.format(r.kpi.novas_24h);
+  $("kInteresse").textContent = fmt.format(r.kpi.interesse);
+  $("kAplicadas").textContent = fmt.format(r.kpi.candidaturas);
+  $("nAplicadas").textContent = r.kpi.candidaturas || "";
+  barrasHorizontais($("gCategoria"), r.por_categoria, d => CATEGORIA_NOME[d.categoria] || (d.categoria ? d.categoria : "Outras"), "Vagas por tipo");
+  barrasHorizontais($("gFonte"), r.por_fonte, d => NOMES[d.fonte] || d.fonte, "Vagas por fonte");
+  colunasPorDia($("gDia"), r.por_dia);
+  tabelaExecucoes(r.execucoes);
+  mostrarProgresso(r.coleta);
+  return r.coleta;
+}
+
+async function carregarVagas() {
+  const p = new URLSearchParams({ q: $("fQ").value, categoria: $("fCategoria").value, nivel: $("fNivel").value,
+    fonte: $("fFonte").value, modalidade: $("fModalidade").value, status: $("fStatus").value,
+    dias: $("fDias").value, ordem: $("fOrdem").value, pagina });
+  const r = await api("/api/vagas?" + p);
+  $("contagem").textContent = `${fmt.format(r.total)} vagas`;
+  const lista = $("lista"); lista.replaceChildren();
+  if (!r.itens.length) lista.append(el("div", { class: "vazio", text: "Nenhuma vaga com esses filtros." }));
+  for (const v of r.itens) lista.append(cartaoVaga(v));
+  const paginas = Math.max(1, Math.ceil(r.total / r.por_pagina));
+  const pg = $("paginacao"); pg.replaceChildren();
+  if (paginas > 1) {
+    pg.append(el("button", { text: "‹ Anterior", onclick: () => { pagina--; carregarVagas(); } }),
+              el("span", { text: `Página ${r.pagina} de ${paginas}` }),
+              el("button", { text: "Próxima ›", onclick: () => { pagina++; carregarVagas(); } }));
+    pg.firstChild.disabled = r.pagina <= 1; pg.lastChild.disabled = r.pagina >= paginas;
+  }
+}
+
+async function mudarStatus(v, s) {
+  if (v.status === "aplicada" && s !== "aplicada" &&
+      !confirm("Tirar esta vaga das aplicadas? A etapa e as anotações dela serão apagadas.")) return;
+  try {
+    await api(`/api/vagas/${v.id}/status`, { method: "POST", json: { status: s } });
+  } catch (e) { avisar(e.message); return; }
+  if (s === "aplicada") avisar("Vaga salva em Aplicadas.", { href: "/aplicadas", texto: "Ver" });
+  carregarVagas(); carregarResumo();
+}
+
+function cartaoVaga(v) {
+  const info = el("div", { class: "info" });
+  const vistos = new Set();
+  for (const x of [v.empresa, v.local, MODAL[v.modalidade], v.salario, v.contrato]) {
+    const chave = (x || "").toLowerCase();
+    if (x && !vistos.has(chave)) { vistos.add(chave); info.append(el("span", { text: x })); }
+  }
+  const quando = v.publicada_em ? `publicada ${dataCurta(v.publicada_em)}` : `coletada ${dataCurta(v.coletada_em)}`;
+  const c = el("div", { class: "vaga" },
+    el("div", { class: "linha1" },
+      el("a", { class: "titulo", href: urlSegura(v.url), target: "_blank", rel: "noopener noreferrer", text: v.titulo }),
+      el("span", { class: "fonte", text: NOMES[v.fonte] || v.fonte }),
+      v.categoria ? el("span", { class: "chip", text: CATEGORIA_NOME[v.categoria] || v.categoria }) : null,
+      v.senioridade ? el("span", { class: "chip nivel", text: nivelTexto(v.senioridade) }) : null,
+      v.status === "nova" ? el("span", { class: "novo", text: "nova" }) : null,
+      el("span", { class: "quando", text: quando })),
+    info);
+  if (v.tags && v.tags.length) c.append(el("div", { class: "tags" }, ...v.tags.slice(0, 12).map(t => el("span", { text: t }))));
+  if (v.descricao) c.append(el("details", {}, el("summary", { text: "Ver descrição" }), el("p", { text: v.descricao })));
+  const acoes = el("div", { class: "acoes" });
+  if (v.status === "aplicada") {
+    acoes.append(el("span", { class: "aplicada-em" },
+      `✓ Aplicada em ${dataBR(v.aplicada_em)} · `, el("a", { href: "/aplicadas", text: "ver em Aplicadas" })));
+  }
+  for (const [s, rot] of STATUS) {
+    if (s === "nova" && v.status === "nova") continue;
+    if (s === "aplicada" && v.status === "aplicada") continue;
+    acoes.append(el("button", { text: rot, class: v.status === s ? "ativo" : "", onclick: () => mudarStatus(v, s) }));
+  }
+  c.append(acoes);
+  return c;
+}
+
+// ---------- diálogo de coleta ----------
+const GUARDADO = "vagas.coleta";
+function selecaoAtual() {
+  const marcados = (id) => [...$(id).querySelectorAll("input:checked")].map(i => i.value);
+  return {
+    categorias: marcados("cCategorias"),
+    niveis: marcados("cNiveis"),
+    fontes: marcados("cFontes"),
+    termos_extras: $("cExtras").value.split(",").map(t => t.trim()).filter(Boolean),
+  };
+}
+
+function montarDialogo(sel) {
+  const marcar = (lista, v) => lista.includes(v);
+  $("cCategorias").replaceChildren(...OPCOES.categorias.map(c => el("label", {},
+    el("input", { type: "checkbox", value: c.chave, checked: marcar(sel.categorias, c.chave) }),
+    el("span", {}, c.nome, el("small", { text: c.termos.join(", ") })))));
+  $("cNiveis").replaceChildren(...OPCOES.niveis.map(n => el("label", {},
+    el("input", { type: "checkbox", value: n.chave, checked: marcar(sel.niveis, n.chave) }), n.nome)));
+  $("cFontes").replaceChildren(...OPCOES.fontes.map(f => el("label", { title: f.ativo ? "" : "Desativada no config.yaml" },
+    el("input", { type: "checkbox", value: f.chave, checked: marcar(sel.fontes, f.chave) }),
+    el("span", {}, NOMES[f.chave] || f.chave, f.idioma === "en" ? el("small", { text: "vagas internacionais (termos em inglês)" }) : null))));
+  $("cExtras").value = (sel.termos_extras || []).join(", ");
+  estimar();
+}
+
+function estimar() {
+  const s = selecaoAtual();
+  const nNiveis = Math.max(1, s.niveis.length);
+  let pt = s.termos_extras.length, en = s.termos_extras.length;
+  for (const c of OPCOES.categorias) if (s.categorias.includes(c.chave)) { pt += c.termos.length; en += c.termos_en.length; }
+  pt *= nNiveis;
+  let segundos = 0;
+  for (const f of OPCOES.fontes) {
+    if (!s.fontes.includes(f.chave)) continue;
+    const termos = f.idioma === "en" ? en : pt;
+    const porReq = f.chave === "linkedin" ? 5 : 2;
+    segundos = Math.max(segundos, (f.chave === "programathor" ? 4 : termos * f.max_paginas) * porReq);
+  }
+  const min = Math.max(1, Math.round(segundos / 60));
+  $("cEstimativa").textContent = pt
+    ? `${pt} buscas por site, em ${s.fontes.length} sites ao mesmo tempo · cerca de ${min} min`
+    : "Escolha ao menos um tipo de vaga ou escreva um termo.";
+  $("cIniciar").disabled = !pt || !s.fontes.length;
+}
+
+function selecaoPadrao() {
+  return { ...OPCOES.padrao };
+}
+
+$("btnColetar").addEventListener("click", () => {
+  let sel = selecaoPadrao();
+  try { sel = { ...sel, ...JSON.parse(localStorage.getItem(GUARDADO) || "{}") }; } catch { /* ignora */ }
+  $("cErro").textContent = "";
+  montarDialogo(sel);
+  $("dlgColeta").showModal();
+});
+$("formColeta").addEventListener("change", estimar);
+$("cExtras").addEventListener("input", estimar);
+$("cPadrao").addEventListener("click", () => montarDialogo(selecaoPadrao()));
+$("cCancelar").addEventListener("click", () => $("dlgColeta").close());
+$("formColeta").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const sel = selecaoAtual();
+  try {
+    await api("/api/coletar", { method: "POST", json: sel });
+  } catch (e) { $("cErro").textContent = e.message; return; }
+  localStorage.setItem(GUARDADO, JSON.stringify(sel));
+  $("dlgColeta").close();
+  acompanharColeta();
+});
+
+async function acompanharColeta() {
+  const coleta = await carregarResumo();
+  if (coleta.rodando) {
+    coletaRodando = true;
+    setTimeout(acompanharColeta, 3000);
+    return;
+  }
+  if (coletaRodando) {
+    coletaRodando = false;
+    const res = coleta.resultado || [];
+    const novas = res.reduce((s, r) => s + (r.novas || 0), 0);
+    const erros = res.filter(r => r.erro).length;
+    avisar(`Coleta concluída: ${fmt.format(novas)} vagas novas` + (erros ? ` · ${erros} site(s) com erro` : ""));
+  }
+  carregarVagas();
+}
+
+// ---------- filtros ----------
+let espera;
+$("fQ").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(() => { pagina = 1; carregarVagas(); }, 300); });
+for (const id of ["fCategoria", "fNivel", "fFonte", "fModalidade", "fStatus", "fDias", "fOrdem"])
+  $(id).addEventListener("change", () => { pagina = 1; carregarVagas(); });
+
+carregarOpcoes().then(() => acompanharColeta());
+</script>
+</body>
+</html>
